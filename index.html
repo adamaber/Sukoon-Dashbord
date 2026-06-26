@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الادارة  لشركة | سكون</title>
+    <link rel="icon" href="https://res.cloudinary.com/dy2qgptrn/image/upload/v1780822043/%D9%84%D9%88%D8%AC%D9%88_j1sxxu.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --main-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+
+            /* ألوان عالمية متناسقة */
+            --primary: #4f46e5;
+            --primary-light: #eeebff;
+            --primary-hover: #4338ca;
+            --success: #10b981;
+            --success-light: #e6fbf4;
+            --warning: #f59e0b;
+            --warning-light: #fffbeb;
+            --danger: #ef4444;
+            --danger-light: #fef2f2;
+            --info: #06b6d4;
+            --info-light: #ecfeff;
+
+            --border: #e2e8f0;
+            --radius: 20px;
+            --radius-sm: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(79, 70, 229, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 30px 20px;
+            line-height: 1.6;
+        }
+
+        .wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* الهيدر بتصميم فخم */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 35px;
+            background: var(--main-gradient);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(79, 70, 229, 0.15);
+            border-radius: 50%;
+            filter: blur(50px);
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-top: 6px;
+            font-weight: 400;
+        }
+
+        .live-date {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: #e2e8f0;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* شريط الإحصائيات */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-box h3 {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .stat-box .value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 10px;
+            color: var(--text-main);
+        }
+
+        /* الجريد الأساسي للتقسيم */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 30px;
+        }
+
+        .col-8 {
+            grid-column: span 8;
+        }
+
+        .col-4 {
+            grid-column: span 4;
+        }
+
+        @media (max-width: 1100px) {
+
+            .col-8,
+            .col-4 {
+                grid-column: span 12;
+            }
+        }
+
+        /* تصميم كروت الأقسام الرئيسي */
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            padding: 28px;
+            margin-bottom: 30px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header h2 {
+            font-size: 19px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+        }
+
+        /* التابات لجدول الأيام */
+        .days-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 24px;
+        }
+
+        .days-tabs::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .days-tabs::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* خطوط تقدم الإنجاز */
+        .progress-container {
+            background: #f1f5f9;
+            border-radius: 50px;
+            height: 10px;
+            width: 100%;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--success) 0%, #34d399 100%);
+            height: 100%;
+            width: 0%;
+            border-radius: 50px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* قائمة المهام الكروت الداخلية */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .task-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            border-right: 5px solid var(--primary);
+            transition: all 0.2s ease;
+        }
+
+        .task-card:hover {
+            transform: scale(1.01);
+            background: #f1f5f9;
+        }
+
+        .task-card span {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .task-card.completed {
+            border-right-color: var(--success);
+            background: #fafdfb;
+            border-color: #e6f4ea;
+        }
+
+        .task-card.completed span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* عداد تتبع المحتوى */
+        .content-tracker {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .tracker-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tracker-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .tracker-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .tracker-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .tracker-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .counter-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .tracker-profit-input {
+            width: 110px;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            outline: none;
+            text-align: center;
+            background: #ffffff;
+            color: var(--success);
+        }
+
+        .tracker-profit-input:focus {
+            border-color: var(--success);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+
+        /* حقول الإدخال والأزرار الاحترافية */
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .input-control {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px 18px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            outline: none;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .input-control:focus {
+            border-color: var(--primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+
+        .btn-danger {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #fcdede;
+        }
+
+        /* منظومة الحجز (الجدول) */
+        .session-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        .session-table th,
+        .session-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .session-table th {
+            color: var(--text-muted);
+            font-weight: 700;
+            background: #f8fafc;
+        }
+
+        .session-table tbody tr:hover {
+            background: #fafbfc;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .badge-success {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        /* بنك الأفكار والـ Grid الخاص بها */
+        .notes-grid,
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+
+        .notes-grid::-webkit-scrollbar,
+        .ideas-grid::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .notes-grid::-webkit-scrollbar-thumb,
+        .ideas-grid::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        .note-card,
+        .idea-card {
+            background: var(--warning-light);
+            border: 1px solid #fde68a;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .idea-card {
+            background: var(--success-light);
+            border-color: #a7f3d0;
+        }
+
+        .note-card p,
+        .idea-card p {
+            font-size: 14px;
+            font-weight: 600;
+            color: #92400e;
+            padding-left: 20px;
+        }
+
+        .idea-card p {
+            color: #065f46;
+        }
+
+        .note-card .time,
+        .idea-card .time {
+            font-size: 11px;
+            color: #b45309;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        .idea-card .time {
+            color: #047857;
+        }
+
+        .note-delete,
+        .idea-delete {
+            position: absolute;
+            left: 14px;
+            top: 14px;
+            background: rgba(0, 0, 0, 0.03);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50px;
+            color: #b45309;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .note-delete:hover,
+        .idea-delete:hover {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .idea-delete {
+            color: #065f46;
+        }
+
+        /* الحسابات المالية */
+        .finance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 600px) {
+            .finance-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .finance-card {
+            background: #f8fafc;
+            padding: 18px 10px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .finance-card span {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .finance-card h4 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 6px;
+            color: var(--primary);
+        }
+
+        /* الأهداف */
+        .target-item {
+            margin-bottom: 20px;
+        }
+
+        .target-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* الروابط السريعة */
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .quick-link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid var(--border);
+        }
+
+        .quick-link-btn:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        /* أزرار التشيك بوكس العصرية */
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--success);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <header>
+            <div>
+                <h1>إدارة شركة سكون ⚡</h1>
+                <p>متابعة عمليات منصة "سكون" لإدارة المحتوى الرقمي والعيادة النفسية</p>
+            </div>
+            <div class="live-date">الجمعة، إجازة نهاية الأسبوع 🎉</div>
+        </header>
+
+        <div class="stats-strip">
+            <div class="stat-box">
+                <div>
+                    <h3>إجمالي الحجوزات</h3>
+                    <div class="value" id="statTotal">0</div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div>
+                    <h3>متابعين السوشيال ميديا</h3>
+                    <div class="value" id="statWhatsapp" style="color: var(--warning);">0 متابع</div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div>
+                    <h3>أرباح الشهر الكلية</h3>
+                    <div class="value" id="statFinance" style="color: var(--success);">0 EGP</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="col-8">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>📋 خطة العمل وجدول نشر المحتوى اليومي</h2>
+                        <span id="progressText" style="font-size: 13px; font-weight: 700; color: var(--success);">0%
+                            مكتمل</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="days-tabs">
+                        <button class="tab-btn active" onclick="switchDay('sat', this)">السبت</button>
+                        <button class="tab-btn" onclick="switchDay('sun', this)">الأحد</button>
+                        <button class="tab-btn" onclick="switchDay('mon', this)">الإثنين</button>
+                        <button class="tab-btn" onclick="switchDay('tue', this)">الثلاثاء</button>
+                        <button class="tab-btn" onclick="switchDay('wed', this)">الأربعاء</button>
+                        <button class="tab-btn" onclick="switchDay('thu', this)">الخميس</button>
+                    </div>
+                    <div class="task-list" id="tasksList"></div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>📊 عداد وتتبع ربحية المحتوى الرقمي المرفوع</h2>
+                    </div>
+                    <div class="content-tracker">
+                        <div class="tracker-item">
+                            <div class="tracker-info">
+                                <h4>📰 المقالات المنشورة ف الموقع</h4>
+                                <p>إجمالي المقالات المكتوبة والمدققة</p>
+                            </div>
+                            <div class="tracker-actions">
+                                <span class="counter-badge" id="countArticles">0</span>
+                                <button class="btn btn-primary btn-sm" onclick="incrementContent('articles')">+</button>
+                                <input type="number" id="profitArticles" class="tracker-profit-input"
+                                    placeholder="الربح ($)" oninput="updateContentProfit('articles', this.value)">
+                            </div>
+                        </div>
+                        <div class="tracker-item">
+                            <div class="tracker-info">
+                                <h4>📱 الفيديوهات القصيرة (Shorts / Reels)</h4>
+                                <p>المقاطع المنشورة على المنصات</p>
+                            </div>
+                            <div class="tracker-actions">
+                                <span class="counter-badge" id="countShorts">0</span>
+                                <button class="btn btn-primary btn-sm" onclick="incrementContent('shorts')">+</button>
+                                <input type="number" id="profitShorts" class="tracker-profit-input"
+                                    placeholder="الربح ($)" oninput="updateContentProfit('shorts', this.value)">
+                            </div>
+                        </div>
+                        <div class="tracker-item">
+                            <div class="tracker-info">
+                                <h4>🎙️ حلقات سكون بودكاست الكاملة</h4>
+                                <p>الحلقات المطولة المرفوعة على يوتيوب</p>
+                            </div>
+                            <div class="tracker-actions">
+                                <span class="counter-badge" id="countPodcast">0</span>
+                                <button class="btn btn-primary btn-sm" onclick="incrementContent('podcast')">+</button>
+                                <input type="number" id="profitPodcast" class="tracker-profit-input"
+                                    placeholder="الربح ($)" oninput="updateContentProfit('podcast', this.value)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>📅 منظومة حجز مواعيد د. العيادة النفسية</h2>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="clientName" class="input-control" placeholder="اسم المريض / العميل">
+                        <select id="sessionStatus" class="input-control">
+                            <option value="pending">⏳ انتظار التأكيد</option>
+                            <option value="confirmed">✅ تم تأكيد الحجز</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="addSession()">+ حجز موعد جديد</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="session-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم العميل</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sessionTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>💰 الإحصائيات المالية وإدارة المتابعين</h2>
+                    </div>
+                    <div class="finance-grid">
+                        <div class="finance-card"><span>جوجل أدسنس</span>
+                            <h4 id="adsenseVal">0$</h4>
+                        </div>
+                        <div class="finance-card"><span>يوتيوب</span>
+                            <h4 id="ytVal">0$</h4>
+                        </div>
+                        <div class="finance-card"><span>الجلسات</span>
+                            <h4 id="clinicVal">0 EGP</h4>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:12px;">
+                        <input type="number" id="adsenseInput" class="input-control" placeholder="أرباح AdSense ($)">
+                        <input type="number" id="ytInput" class="input-control" placeholder="أرباح يوتيوب ($)">
+                        <input type="number" id="clinicInput" class="input-control" placeholder="أرباح الجلسات (EGP)">
+                        <input type="number" id="whatsappMembersInput" class="input-control"
+                            placeholder="تحديث إجمالي المتابعين">
+                        <button class="btn btn-primary" style="width:100%;" onclick="saveFinanceAndCommunity()">تحديث
+                            وحفظ البيانات</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>🎯 لوحة الأهداف والوصول للإنجازات</h2>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-label"><span>هدف المقالات (الهدف: 30)</span><span
+                                id="targetArticlesText">0%</span></div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="targetArticlesBar" style="background:var(--primary);"></div>
+                        </div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-label"><span>هدف فيديوهات الشورتس (الهدف: 50)</span><span
+                                id="targetShortsText">0%</span></div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="targetShortsBar" style="background:var(--warning);"></div>
+                        </div>
+                    </div>
+                    <div class="target-item">
+                        <div class="target-label"><span>هدف البودكاست (الهدف: 10)</span><span
+                                id="targetPodcastText">0%</span></div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="targetPodcastBar" style="background:var(--success);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>🗂️ بنك أفكار وعناوين المحتوى المقترح</h2>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 15px;">
+                        <input type="text" id="ideaInput" class="input-control"
+                            placeholder="اكتب فكرة مقال أو عنوان بودكاست...">
+                        <button class="btn btn-primary" onclick="addIdea()">حفظ الفكرة</button>
+                    </div>
+                    <div class="ideas-grid" id="ideasContainer"></div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>🔗 روابط الأدوات واللوحات الخارجية</h2>
+                    </div>
+                    <div class="links-grid">
+                        <a href="https://adsense.google.com" target="_blank" class="quick-link-btn">💳 جوجل أدسنس</a>
+                        <a href="https://studio.youtube.com" target="_blank" class="quick-link-btn">🎬 استوديو
+                            يوتيوب</a>
+                        <a href="https://sukoon.icu/" class="quick-link-btn">🌐 موقع سكون</a>
+                        <a href="https://web.whatsapp.com" target="_blank" class="quick-link-btn">💬 واتساب ويب</a>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2>🧠 صندوق الملاحظات وتخزين الذكريات</h2>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 15px;">
+                        <input type="text" id="noteInput" class="input-control"
+                            placeholder="اكتب ذكرى، فكرة، أو إنجاز اليوم...">
+                        <button class="btn btn-primary" onclick="addNote()">حفظ</button>
+                    </div>
+                    <div class="notes-grid" id="notesContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const defaultTasks = {
+            sat: [
+                "📝 كتابة ومراجعة المقال النفسي اليومي ونشره بالموقع",
+                "❓ نشر بوست (استشارات وأسئلة المتابعين) على السوشيال ميديا لرصد ردود الأفعال",
+                "تجهيز سكربت البودكاست الأسبوعي (سكون بودكاست)",
+                "تصميم ونشر فيديو قصير على تيك توك وإنستجرام",
+                "التفاعل مع تعليقات ومراسلات الفيسبوك"
+            ],
+            sun: [
+                "📝 كتابة ومراجعة المقال النفسي اليومي ونشره بالموقع",
+                "جلسة تسجيل حلقة البودكاست الأساسية مع الدكتورة",
+                "نشر منشور طبي نصي تفاعلي على فيسبوك وتيك توك",
+                "مراجعة لوحة تحكم أدسنس وتحليل الزيارات للموقع"
+            ],
+            mon: [
+                "📝 كتابة ومراجعة المقال النفسي اليومي ونشره بالموقع",
+                "❓ نشر بوست (استشارات وأسئلة المتابعين) لمتابعة الأسئلة الجديدة وتحليل التفاعل",
+                "عمل مونتاج كامل لحلقة البودكاست وتقطيع الـ Reels/Shorts",
+                "إطلاق ستوري تفاعلي (سؤال وجواب) على إنستجرام",
+                "تجهيز قائمة مواضيع المحتوى للأسبوع القادم"
+            ],
+            tue: [
+                "📝 كتابة ومراجعة المقال النفسي اليومي ونشره بالموقع",
+                "رفع الحلقة الكاملة للبودكاست على يوتيوب والموقع",
+                "نشر المقاطع القصيرة المنفصلة على كافة المنصات تزامناً مع الحلقة",
+                "الرد على استفسارات المتابعين والرسائل الخاصة بالعيادة"
+            ],
+            wed: [
+                "📝 كتابة ومراجعة المقال النفسي اليومي ونشره بالموقع",
+                "❓ نشر بوست (استشارات وأسئلة المتابعين) وجمع ردود أفعال الناس حول المواضيع المطروحة",
+                "إنتاج ونشر إنفوجرافيك نصي (نصائح طبية وعلاجات نفسية)",
+                "تحسين الـ SEO وعلامات البحث لفيديو يوتيوب ومقالات الموقع",
+                "مراجعة وتأكيد قائمة حجوزات الأسبوع"
+            ],
+            thu: [
+                "📝 كتابة ومراجعة المقال النفسي اليومي ونشره بالموقع",
+                "نشر البوست الختامي الأسبوعي (ملخص الفوائد)",
+                "أخذ نسخة احتياطية من ملفات العمل وحجوزات العملاء المكتملة",
+                "جدولة منشورات سريعة للأسبوع الجديد"
+            ]
+        };
+
+        let currentDay = 'sat';
+        let userTaskStatus = JSON.parse(localStorage.getItem('v5_taskStatus')) || {};
+        let sessions = JSON.parse(localStorage.getItem('v5_sessions')) || [];
+        let finance = JSON.parse(localStorage.getItem('v5_finance')) || { adsense: 0, yt: 0, clinic: 0, waMembers: 0 };
+        let notes = JSON.parse(localStorage.getItem('v5_notes')) || [];
+        let ideas = JSON.parse(localStorage.getItem('v5_ideas')) || [];
+
+        let contentStats = JSON.parse(localStorage.getItem('v5_contentStats')) || {
+            articles: { count: 0, profit: 0 },
+            shorts: { count: 0, profit: 0 },
+            podcast: { count: 0, profit: 0 }
+        };
+
+        function switchDay(day, btnElement) {
+            currentDay = day;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const listContainer = document.getElementById('tasksList');
+            listContainer.innerHTML = '';
+            const tasks = defaultTasks[currentDay];
+            let completedCount = 0;
+
+            tasks.forEach((task, index) => {
+                const taskId = `${currentDay}-${index}`;
+                const isCompleted = userTaskStatus[taskId] || false;
+                if (isCompleted) completedCount++;
+
+                const taskDiv = document.createElement('div');
+                taskDiv.className = `task-card ${isCompleted ? 'completed' : ''}`;
+                taskDiv.innerHTML = `<span>${task}</span><input type="checkbox" ${isCompleted ? 'checked' : ''} onchange="toggleTask('${taskId}')">`;
+                listContainer.appendChild(taskDiv);
+            });
+
+            const progressPercent = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+            document.getElementById('progressText').innerText = `${progressPercent}% مكتمل اليوم`;
+        }
+
+        function toggleTask(taskId) {
+            userTaskStatus[taskId] = !userTaskStatus[taskId];
+            localStorage.setItem('v5_taskStatus', JSON.stringify(userTaskStatus));
+            renderTasks();
+        }
+
+        function incrementContent(type) {
+            contentStats[type].count += 1;
+            localStorage.setItem('v5_contentStats', JSON.stringify(contentStats));
+            renderContentTracker();
+            renderTargets();
+        }
+
+        function updateContentProfit(type, value) {
+            contentStats[type].profit = parseFloat(value) || 0;
+            localStorage.setItem('v5_contentStats', JSON.stringify(contentStats));
+            renderFinanceAndCommunity();
+        }
+
+        function renderContentTracker() {
+            document.getElementById('countArticles').innerText = contentStats.articles.count;
+            document.getElementById('profitArticles').value = contentStats.articles.profit || '';
+
+            document.getElementById('countShorts').innerText = contentStats.shorts.count;
+            document.getElementById('profitShorts').value = contentStats.shorts.profit || '';
+
+            document.getElementById('countPodcast').innerText = contentStats.podcast.count;
+            document.getElementById('profitPodcast').value = contentStats.podcast.profit || '';
+        }
+
+        function renderTargets() {
+            const artPercent = Math.min(Math.round((contentStats.articles.count / 30) * 100), 100);
+            document.getElementById('targetArticlesBar').style.width = `${artPercent}%`;
+            document.getElementById('targetArticlesText').innerText = `${artPercent}%`;
+
+            const shPercent = Math.min(Math.round((contentStats.shorts.count / 50) * 100), 100);
+            document.getElementById('targetShortsBar').style.width = `${shPercent}%`;
+            document.getElementById('targetShortsText').innerText = `${shPercent}%`;
+
+            const podPercent = Math.min(Math.round((contentStats.podcast.count / 10) * 100), 100);
+            document.getElementById('targetPodcastBar').style.width = `${podPercent}%`;
+            document.getElementById('targetPodcastText').innerText = `${podPercent}%`;
+        }
+
+        function addSession() {
+            const name = document.getElementById('clientName').value.trim();
+            const status = document.getElementById('sessionStatus').value;
+            if (!name) return alert('الرجاء كتابة اسم العميل لإضافته للنظام');
+            sessions.push({ id: Date.now(), name, status });
+            localStorage.setItem('v5_sessions', JSON.stringify(sessions));
+            document.getElementById('clientName').value = '';
+            renderSessions();
+        }
+
+        function renderSessions() {
+            const tbody = document.getElementById('sessionTableBody');
+            tbody.innerHTML = '';
+            let totalConfirmed = 0;
+
+            sessions.forEach(s => {
+                if (s.status === 'confirmed') totalConfirmed++;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${s.name}</td>
+                    <td><span class="badge ${s.status === 'confirmed' ? 'badge-success' : 'badge-warning'}" onclick="toggleSessionStatus(${s.id})">
+                        ${s.status === 'confirmed' ? '✅ مؤكد' : '⏳ انتظار'}
+                    </span></td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deleteSession(${s.id})">حذف</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('statTotal').innerText = totalConfirmed;
+        }
+
+        function toggleSessionStatus(id) {
+            sessions = sessions.map(s => s.id === id ? { ...s, status: s.status === 'confirmed' ? 'pending' : 'confirmed' } : s);
+            localStorage.setItem('v5_sessions', JSON.stringify(sessions));
+            renderSessions();
+        }
+
+        function deleteSession(id) {
+            if (confirm('هل أنت متأكد من مسح هذا الحجز؟')) {
+                sessions = sessions.filter(s => s.id !== id);
+                localStorage.setItem('v5_sessions', JSON.stringify(sessions));
+                renderSessions();
+            }
+        }
+
+        function saveFinanceAndCommunity() {
+            const adsense = parseFloat(document.getElementById('adsenseInput').value) || 0;
+            const yt = parseFloat(document.getElementById('ytInput').value) || 0;
+            const clinic = parseFloat(document.getElementById('clinicInput').value) || 0;
+            const waMembers = parseInt(document.getElementById('whatsappMembersInput').value) || 0;
+
+            finance = { adsense, yt, clinic, waMembers };
+            localStorage.setItem('v5_finance', JSON.stringify(finance));
+            renderFinanceAndCommunity();
+        }
+
+        function renderFinanceAndCommunity() {
+            document.getElementById('adsenseVal').innerText = `${finance.adsense}$`;
+            document.getElementById('ytVal').innerText = `${finance.yt}$`;
+            document.getElementById('clinicVal').innerText = `${finance.clinic} EGP`;
+
+            document.getElementById('statWhatsapp').innerText = `${finance.waMembers} متابع`;
+
+            document.getElementById('adsenseInput').value = finance.adsense;
+            document.getElementById('ytInput').value = finance.yt;
+            document.getElementById('clinicInput').value = finance.clinic;
+            document.getElementById('whatsappMembersInput').value = finance.waMembers;
+
+            const trackerProfitUSD = (contentStats.articles.profit || 0) + (contentStats.shorts.profit || 0) + (contentStats.podcast.profit || 0);
+            const totalEGP = finance.clinic + (finance.adsense + finance.yt + trackerProfitUSD) * 50;
+            document.getElementById('statFinance').innerText = `${totalEGP} EGP`;
+        }
+
+        function addIdea() {
+            const val = document.getElementById('ideaInput').value.trim();
+            if (!val) return;
+            ideas.push({ id: Date.now(), text: val, time: new Date().toLocaleDateString('ar-EG') });
+            localStorage.setItem('v5_ideas', JSON.stringify(ideas));
+            document.getElementById('ideaInput').value = '';
+            renderIdeas();
+        }
+
+        function renderIdeas() {
+            const container = document.getElementById('ideasContainer');
+            container.innerHTML = '';
+            ideas.forEach(id => {
+                const div = document.createElement('div');
+                div.className = 'idea-card';
+                div.innerHTML = `
+                    <p>${id.text}</p>
+                    <span class="time">${id.time}</span>
+                    <button class="idea-delete" onclick="deleteIdea(${id.id})">×</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function deleteIdea(id) {
+            ideas = ideas.filter(i => i.id !== id);
+            localStorage.setItem('v5_ideas', JSON.stringify(ideas));
+            renderIdeas();
+        }
+
+        function addNote() {
+            const val = document.getElementById('noteInput').value.trim();
+            if (!val) return;
+            notes.push({ id: Date.now(), text: val, time: new Date().toLocaleTimeString('ar-EG') });
+            localStorage.setItem('v5_notes', JSON.stringify(notes));
+            document.getElementById('noteInput').value = '';
+            renderNotes();
+        }
+
+        function renderNotes() {
+            const container = document.getElementById('notesContainer');
+            container.innerHTML = '';
+            notes.forEach(n => {
+                const div = document.createElement('div');
+                div.className = 'note-card';
+                div.innerHTML = `
+                    <p>${n.text}</p>
+                    <span class="time">${n.time}</span>
+                    <button class="note-delete" onclick="deleteNote(${n.id})">×</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function deleteNote(id) {
+            notes = notes.filter(n => n.id !== id);
+            localStorage.setItem('v5_notes', JSON.stringify(notes));
+            renderNotes();
+        }
+
+        window.onload = function () {
+            renderTasks();
+            renderContentTracker();
+            renderTargets();
+            renderSessions();
+            renderFinanceAndCommunity();
+            renderIdeas();
+            renderNotes();
+        };
+    </script>
+</body>
+
+</html>
